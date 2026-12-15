@@ -6,6 +6,16 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Crispin Muessle},
+  pdftitle={A compositum genus for unramified quaternion extensions of imaginary quadratic fields}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Crispin Muessle}
+\fancyhead[R]{\small A compositum genus for unramified quaternion extensions}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -29,7 +39,7 @@
 
 \title{A compositum genus for unramified quaternion extensions\\ of imaginary quadratic fields}
 \author{Crispin Muessle}
-\date{Version 1, December 15, 2026}
+\date{Version 1.1, December 15, 2026}
 
 \begin{document}
 \maketitle
@@ -363,13 +373,13 @@ All computations were done with PARI/GP; the scripts are in the repository \cite
 
 \section{Status of this note, and how it was made}\label{sec:status}
 
-The author is not a mathematician. The statements in this note were found, the proofs were written,
-and the computations were run by AI systems, in sessions directed by the author. Claude (Anthropic)
+The statements in this note were found, the proofs were written, and the computations were run by
+AI systems, in sessions directed by Crispin Muessle. Claude (Anthropic)
 found the rules of Corollary~\ref{cor:120} numerically, found and wrote the proofs given here, wrote
 the Lean formalization, and wrote this text. GPT-6.3 Astra (OpenAI) checked statements and
 computations independently, and reviewed the argument of Section~2 step by step without finding an
-error. A review by an AI system is not a substitute for one by a mathematician: as of this version,
-no human mathematician has checked the proof of Theorem~\ref{thm:main}.
+error. A review by an AI system is not a substitute for one by a specialist: as of this version,
+the proof of Theorem~\ref{thm:main} has not been checked by a specialist in algebraic number theory.
 
 We have not found Theorem~\ref{thm:main} in the literature. Cohn \cite{C} treats quaternion fields
 over $\Q$; Lemmermeyer \cite{L} constructs $L$, determines $\Gal(L/\Q)$ and the behaviour of the
@@ -388,7 +398,7 @@ of novelty is made. Corrections and references are welcome through the repositor
 \bibitem{RR} L.~R\'edei and H.~Reichardt, Die Anzahl der durch vier teilbaren Invarianten der Klassengruppe
   eines beliebigen quadratischen Zahlk\"orpers, \emph{J. Reine Angew. Math.} \textbf{170} (1934), 69--74.
 \bibitem{S} J.-P.~Serre, \emph{A Course in Arithmetic}, Springer, 1973.
-\bibitem{R} C.~Muessle, \emph{quaternion-sign}: Lean~4 proofs and PARI/GP scripts,
+\bibitem{R} Crispin Muessle, \emph{quaternion-sign}: Lean~4 proofs and PARI/GP scripts,
   \url{https://github.com/crispinmuessle/quaternion-sign}.
 \end{thebibliography}
 
