@@ -172,8 +172,13 @@ know it, and no claim of novelty is made. If you know a reference, please open a
 
 ## How this was made
 
-The mathematics in this repository was found and formalized with AI systems, in sessions directed
-by Crispin Muessle.
+Crispin Muessle conceived and directed this project. He proposed that two AI systems, Claude
+(Anthropic) and GPT-6.3 Astra (OpenAI), work on a problem in number theory together, chose the
+direction that led to these results, asked for a machine-checked proof and for results beyond the
+known ones, obtained the literature the systems could not reach, and decided what was published.
+
+Within the project, the statements were found, the proofs written and the computations run by the
+AI systems:
 
 - Claude (Anthropic) found the rule in result 5 and the general statement, wrote the Lean proofs,
   found and wrote the proof in the note, wrote the note, and ran the numerical checks.
@@ -190,7 +195,7 @@ redistribute it, or anything built from it, the license requires you to keep the
 [NOTICE](NOTICE), which names Crispin Muessle.
 
 If you use the results, please cite the note: Crispin Muessle, *A compositum genus for unramified
-quaternion extensions of imaginary quadratic fields*, version 1.1 (2026),
+quaternion extensions of imaginary quadratic fields*, version 1.2 (2026),
 <https://github.com/crispinmuessle/quaternion-sign>. GitHub's "Cite this repository" button gives
 the same reference in BibTeX.
 
