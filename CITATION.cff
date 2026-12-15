@@ -13,3 +13,13 @@ abstract: >-
   Lean 4 / Mathlib proofs about the unramified quaternion extension of Q(sqrt(-30)), including
   a rule that reads its Frobenius sign off the representation p = S² + 15T², with the scripts
   for the numerical checks. Found and formalized with AI assistance, as described in the README.
+preferred-citation:
+  type: unpublished
+  title: "A compositum genus for unramified quaternion extensions of imaginary quadratic fields"
+  authors:
+    - family-names: Muessle
+      given-names: Crispin
+  year: 2026
+  month: 12
+  notes: "Version 1, December 15, 2026"
+  url: "https://github.com/crispinmuessle/quaternion-sign/blob/main/note/compositum_genus.pdf"
