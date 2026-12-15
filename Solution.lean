@@ -6,7 +6,8 @@ Written with Claude (Anthropic), which found the rule in result 5 and wrote the 
 Independent checks, and the identity in result 4, by GPT-6.3 Astra (OpenAI).  Numerical checks
 with PARI/GP.
 
-Checked on 2026-12-15 by Lean 4 (v4.37.0-rc2) with Mathlib: no errors, no warnings, no sorry.
+This file is the proof (the Solution) for the statements in Challenge.lean.  Build with
+`lake build`; Lean v4.37.0-rc2 and Mathlib v4.37.0-rc2 are pinned in the project files.
 Axioms used: propext, Classical.choice, Quot.sound (the standard three).
 
 ## What is proved
@@ -71,7 +72,11 @@ is new; that question is open until someone who knows the literature has looked.
 * P. Kaplan and K. S. Williams, "An Artin character and representations of primes by binary
   quadratic forms", Manuscripta Math. 33 (1980), 339-356.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace QuaternionSign
 

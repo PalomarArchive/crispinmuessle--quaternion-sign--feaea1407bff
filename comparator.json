@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuaternionSign.sign_well_defined",
+    "QuaternionSign.frobenius_fixes_sqrt_iff_sign",
+    "QuaternionSign.isArithFrobAt_fixes_sqrt_iff_sign",
+    "QuaternionSign.frobenius_on_explicit_ring",
+    "QuaternionSign.frobenius_at_prime_ideal",
+    "QuaternionSign.exists_prime_ideal_above",
+    "QuaternionSign.four_mul_u_mul_mu",
+    "QuaternionSign.sign_eq_of_fifteen",
+    "QuaternionSign.sign_eq_of_two_forms"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -46,9 +46,10 @@ The rules exist because L is abelian over ℚ(√−15), ℚ(√−6) and ℚ(�
 product of D₄ and C₄, of order 16 (Lemmermeyer 1997), and it has three abelian subgroups of
 index 2. The conductors of L over these three fields are (8), (5) and (3) times both real places.
 
-## What the Lean file proves
+## What the Lean files prove
 
-`QuaternionSign.lean` contains, for a prime p = x² + 30y²:
+The statements are in [`Challenge.lean`](Challenge.lean), a short file meant to be read; the proofs
+are in [`Solution.lean`](Solution.lean). For a prime p = x² + 30y²:
 
 1. `sign_well_defined`: 2 and 5 are squares mod p, and whether u is a square mod p does not
    depend on which square roots a, b are used.
@@ -76,9 +77,13 @@ Not proved in Lean:
 
 ## Checking it
 
-Paste `QuaternionSign.lean` into <https://live.lean-lang.org> (choose "Latest Mathlib"). It was
-checked on 2026-12-15 with Lean 4 v4.37.0-rc2: no errors, no warnings, no `sorry`. The
-`#print axioms` lines at the end report only `propext`, `Classical.choice` and `Quot.sound`.
+This is a Lean 4 project pinned to Lean v4.37.0-rc2 and Mathlib v4.37.0-rc2. With Lean installed,
+run `lake exe cache get` and then `lake build`; GitHub Actions does the same on every push. The
+proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound` (the `#print axioms`
+lines at the end of `Solution.lean` report them). [`comparator.json`](comparator.json) lists the
+statements in `Challenge.lean` that [Comparator](https://github.com/leanprover/comparator) checks
+against `Solution.lean`, and [`formalization.yaml`](formalization.yaml) describes the project in
+the [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) format.
 
 The scripts for the numerical statements are in [`checks/`](checks/).
 

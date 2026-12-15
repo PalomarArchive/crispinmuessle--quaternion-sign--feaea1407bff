@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The quaternion sign of a prime p = x² + 30y²"
+  description: >-
+    For a prime p = x² + 30y², the unramified quaternion extension of Q(√-30) attaches a sign
+    ±1 to p: its Frobenius in the quadratic subextension over the Hilbert class field
+    Q(√-3, √2, √5). This project formalizes, in Lean 4 with Mathlib, an explicit description of
+    that sign and a rule for computing it. With a² ≡ 2 and b² ≡ 5 (mod p), the sign is whether
+    u = -(1 + a)(a + b) is a square mod p. The formalization proves that this is independent of
+    the choice of a and b; that in the explicit ring Z[√2, √5, √u] the p-th power map is the
+    identity or the conjugation √u ↦ -√u modulo every prime above p according to the sign, also
+    stated abstractly for Mathlib's arithmetic Frobenius; that u differs by a square from the
+    generator listed by Lemmermeyer (1997) for discriminant -120; and that for any prime
+    p ≡ ±1 (mod 8) written p = S² + 15T², u is a square mod p exactly when S + T ≡ ±1 (mod 8).
+    The identification of Q(√-3, √2, √5, √u) with the quaternion extension is taken from the
+    literature and is not formalized. The first results are classical; the S² + 15T² rule
+    follows from class field theory, but the Lean proof is elementary. No claim of novelty is
+    made.
+  authors:
+    - "Crispin Muessle"
+  responsible_maintainers:
+    - "Crispin Muessle"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The rule: for a prime p ≡ ±1 (mod 8) with p = S² + 15T², u = -(1 + a)(a + b) is a square mod p exactly when S + T ≡ ±1 (mod 8)"
+    authors:
+      - "Crispin Muessle"
+    id: "https://github.com/crispinmuessle/quaternion-sign"
+    type: "original-proof"
+    location: "Challenge.lean, sign_eq_of_fifteen and sign_eq_of_two_forms"
+    relationship: "other"
+    note: >-
+      Found within this project and first written down here and in the accompanying note
+      (note/compositum_genus.pdf, which proves a general version on paper with class field
+      theory; that general version is not formalized). The rule was not found in print, but the
+      literature search was not exhaustive and novelty is unknown: rules of this kind go back to
+      Cohn (1979) and Kaplan and Williams (1980), and specialists may know this one.
+    author_endorsement: "n/a"
+  - title: "Number fields with class number congruent to 4 mod 8 and Hilbert's theorem 94"
+    authors: ["H. Kisilevsky"]
+    id: "J. Number Theory 8 (1976), 271-279"
+    type: "paper"
+    relationship: "background"
+    note: "The 2-class field tower of Q(√-30) ends in a quaternion extension. Not formalized here."
+    author_endorsement: "not-contacted"
+  - title: "Unramified quaternion extensions of quadratic number fields"
+    authors: ["F. Lemmermeyer"]
+    id: "J. Théor. Nombres Bordeaux 9 (1997), 51-68; arXiv:1310.6606"
+    type: "paper"
+    location: "Table 2, discriminant -120"
+    relationship: "background"
+    note: >-
+      Explicit construction of the quaternion extension; four_mul_u_mul_mu links u to the
+      generator in Table 2. The author knows of this project but has not reviewed or endorsed
+      the results.
+    author_endorsement: "other"
+  - title: "Quaternionic compositum genus"
+    authors: ["H. Cohn"]
+    id: "J. Number Theory 11 (1979), 399-411"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Proves rules of this kind for quaternion fields of degree 8 over Q containing Q(√2). The
+      field here has degree 16 and is not one of Cohn's cases; the idea is his.
+    author_endorsement: "n/a"
+  - title: "An Artin character and representations of primes by binary quadratic forms"
+    authors: ["P. Kaplan", "K. S. Williams"]
+    id: "Manuscripta Math. 33 (1980), 339-356"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11R37", "11R11", "11R32", "11E16", "11A15"]
+
+status:
+  scope: >-
+    The five results listed in the description, for d = -120 only. Not formalized: that
+    Q(√-3, √2, √5, √u) is the unramified quaternion extension of Q(√-30) (from the literature,
+    and checked numerically for all 9,735 primes p = x² + 30y² below 10⁶); that every prime
+    x² + 30y² is of the form S² + 15T² (classical); the rules via A² + 6B² and U² - 10V²; and
+    the general theorem of the note.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "QuaternionSign.sign_well_defined"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "QuaternionSign.frobenius_on_explicit_ring"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "Q(√-3, √2, √5, √u) is the unramified quaternion extension of Q(√-30); needed only to interpret the sign, not used in the proof"
+          source: "Unramified quaternion extensions of quadratic number fields"
+    - declaration: "QuaternionSign.four_mul_u_mul_mu"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "QuaternionSign.sign_eq_of_fifteen"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude apps (chat with tool use)"
+      tool_setup: >-
+        Found the rule and its general form, wrote the Lean proofs and the note, ran numerical
+        checks with PARI/GP, and packaged this repository for Palomar.
+      prompting_notes: >-
+        Crispin Muessle conceived and directed the project: he proposed that two AI systems
+        work on a number-theory problem together, chose the direction, asked for a
+        machine-checked proof and for results beyond the known ones, obtained literature the
+        systems could not reach, and decided what was published.
+    - method: "agent"
+      models: ["GPT-6.3 Astra (OpenAI)"]
+      tool_setup: >-
+        Checked the results independently, found the identity four_mul_u_mul_mu, and reviewed
+        the proof in the note step by step.
+  notes: >-
+    The statements were found, the proofs written and the computations run by the AI systems,
+    under the direction of Crispin Muessle. See the README section "How this was made".
+
+fidelity:
+  divergences: >-
+    The sign is defined concretely (square class of u mod p) rather than as a Frobenius in a
+    number field; the link to the number field is described above and is not formalized.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["GPT-6.3 Astra (OpenAI)"]
+  notes: >-
+    The Lean proofs are machine-checked. The paper proof in the note was reviewed by a second
+    AI system and has not been checked by a specialist in algebraic number theory.
+
+acknowledgements: "Lean 4, Mathlib, PARI/GP."
