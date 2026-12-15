@@ -1,0 +1,395 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\kro}[2]{\Bigl(\frac{#1}{#2}\Bigr)}
+\newcommand{\sym}[2]{\Bigl[\frac{#1}{#2}\Bigr]}
+
+\title{A compositum genus for unramified quaternion extensions\\ of imaginary quadratic fields}
+\author{Crispin Muessle}
+\date{Version 1, December 15, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $k$ be an imaginary quadratic field whose discriminant is a product of three prime
+discriminants $d_1d_2d_3$, and suppose that $k$ has an unramified quaternion extension $L$ that is
+normal over $\Q$. For a prime $p$ that splits completely in the genus field of $k$ we show that
+the splitting of $p$ in $L$ can be read off, as a quadratic residue symbol, from a representation of
+an odd power of $p$ by the norm form of any of the three fields $\Q(\sqrt{d_jd_l})$. The three
+criteria agree, which is the analogue, one level up, of H.~Cohn's compositum genus for quaternion
+fields over $\Q$. For $k=\Q(\sqrt{-30})$ the statement is: if
+$p=S^2+15T^2=A^2+6B^2=U^2-10V^2$ with $U>0$, then
+$S+T\equiv\pm1 \pmod 8$, $A+2B\equiv\pm1 \pmod 5$ and $U+V\equiv1 \pmod 3$ are equivalent.
+The proof is a short application of class field theory. We do not know whether the result is in
+the literature and make no claim that it is new. This note was written with AI systems; see
+Section~\ref{sec:status}.
+\end{abstract}
+
+\section{The result}
+
+A \emph{prime discriminant} is one of $-4$, $8$, $-8$, or $(-1)^{(q-1)/2}q$ for an odd prime $q$.
+Throughout, $d=d_1d_2d_3<0$ is a product of three pairwise coprime prime discriminants, $p_a$ is
+the prime dividing $d_a$, $k=\Q(\sqrt d)$, and
+\[
+  K=\Q(\sqrt{d_1},\sqrt{d_2},\sqrt{d_3})
+\]
+is the genus field of $k$, the maximal unramified abelian extension of $k$ of exponent $2$. We
+write $H_8$ for the quaternion group of order $8$, and $\kro{\cdot}{\cdot}$ for the Kronecker
+symbol.
+
+We assume that $k$ has an unramified extension $L$ with $\Gal(L/k)\cong H_8$ and $L/\Q$ normal.
+By a theorem of Lemmermeyer \cite[Thm.~1]{L}, such an $L$ exists if and only if
+\begin{equation}\label{eq:H8}
+  \kro{d_2d_3}{p_1}=\kro{d_3d_1}{p_2}=\kro{d_1d_2}{p_3}=+1 .
+\end{equation}
+The fixed field of the centre of $\Gal(L/k)$ is unramified of type $(2,2)$ over $k$, so it is $K$.
+Thus $K\subset L$, $[L:K]=2$, and $\Gal(L/K)$, being a normal subgroup of order $2$, is central in
+$\Gal(L/\Q)$.
+
+Let $p\nmid d$ be a prime that splits completely in $K$, that is,
+$\kro{d_1}{p}=\kro{d_2}{p}=\kro{d_3}{p}=1$. The Frobenius automorphisms of the primes of $L$ above
+$p$ lie in the central subgroup $\Gal(L/K)\cong\{\pm1\}$, so they all coincide, and we obtain a sign
+\[
+  \varepsilon_L(p)\in\{\pm1\},\qquad
+  \varepsilon_L(p)=+1 \iff p \text{ splits completely in } L .
+\]
+Since $L/\Q$ is not abelian, no congruence condition on $p$ determines $\varepsilon_L(p)$. The
+purpose of this note is to show that it can be read off from a representation of a power of $p$ by
+the norm form of each of three quadratic fields.
+
+Fix $i\in\{1,2,3\}$, write $\{i,j,l\}=\{1,2,3\}$, and put
+\[
+  F=F_i=\Q(\sqrt{d_jd_l}),
+\]
+with ring of integers $\cO$. We shall see in Lemma~\ref{lem:group}(c) that $p_i$ splits in $F$, say
+$p_i\cO=\fq\fq'$. Let $m$ be the exponent of $p_i$ in $d_i$, so that $|d_i|=p_i^m$ ($m=1$ if $p_i$
+is odd, $m=2$ if $d_i=-4$, $m=3$ if $d_i=\pm8$). The inclusion $\Z\subset\cO$ induces an isomorphism
+$\Z/p_i^m\Z\cong\cO/\fq^m$. For $\beta\in\cO$ prime to $\fq$ we define
+\[
+  \sym{\beta}{\fq}_i=\kro{d_i}{b},\qquad b\in\Z,\quad b\equiv\beta \pmod{\fq^m}.
+\]
+This is well defined because $\kro{d_i}{\cdot}$ is a character modulo $|d_i|$.
+
+\begin{theorem}\label{thm:main}
+Let $p\nmid d$ be a prime that splits completely in $K$, let $\fp$ be a prime of $F=F_i$ above $p$,
+and suppose that $\fp^h=(\alpha)$ for an odd integer $h\ge1$ and some $\alpha\in\cO$, where $\alpha$
+is totally positive if $F$ is real. Then
+\[
+  \varepsilon_L(p)=\sym{\alpha}{\fq}_i .
+\]
+In particular the symbol on the right does not depend on the choice of $\fq$, $\fp$, $h$ and
+$\alpha$.
+\end{theorem}
+
+In terms of quadratic forms: with $D=d_jd_l$ and $\alpha=(x+y\sqrt D)/2$, the hypothesis amounts to a
+representation $4p^h=x^2-Dy^2$ with $p\nmid y$ (and $x>0$ if $D>0$), and the theorem says that
+$\varepsilon_L(p)$ is the value of $\kro{d_i}{\cdot}$ at $(x+ry)/2$, where $r$ is an integer with
+$r^2\equiv D$ modulo a sufficiently high power of $p_i$.
+
+\begin{proposition}\label{prop:auto}
+Suppose that $\kro{d_a}{p_b}=-1$ for all $a\ne b$. Then \eqref{eq:H8} holds,
+$\Cl_2(k)\cong(2,2)$, and $L$ is the second Hilbert $2$-class field of $k$. Moreover, for each $i$
+and each prime $p\nmid d$ that splits completely in $K$, the hypothesis of
+Theorem~\ref{thm:main} is satisfied with $h=h^+(F_i)/2$, where $h^+$ is the narrow class number.
+Consequently, for every such $p$, the three symbols obtained from $F_1$, $F_2$, $F_3$ are equal:
+\[
+  \sym{\alpha_1}{\fq_1}_1=\sym{\alpha_2}{\fq_2}_2=\sym{\alpha_3}{\fq_3}_3=\varepsilon_L(p).
+\]
+\end{proposition}
+
+\begin{corollary}\label{cor:120}
+Let $p$ be a prime of the form $x^2+30y^2$. Then there are integers with
+\[
+  p=S^2+15T^2=A^2+6B^2=U^2-10V^2,\qquad U>0,
+\]
+and for any such integers the following are equivalent:
+\begin{itemize}\itemsep0pt
+\item[\textup{(i)}] $S+T\equiv\pm1 \pmod 8$;
+\item[\textup{(ii)}] $A+2B\equiv\pm1 \pmod 5$;
+\item[\textup{(iii)}] $U+V\equiv1 \pmod 3$;
+\item[\textup{(iv)}] $-(1+a)(a+b)$ is a square modulo $p$, where $a^2\equiv2$ and $b^2\equiv5 \pmod p$.
+\end{itemize}
+\end{corollary}
+
+For example, $79=8^2+15\cdot1^2=5^2+6\cdot3^2=13^2-10\cdot3^2$ satisfies all four conditions, and
+$31=4^2+15\cdot1^2=5^2+6\cdot1^2=11^2-10\cdot3^2$ satisfies none.
+
+\begin{example}\label{ex:255}
+Let $d=-255=(-3)\cdot5\cdot17$; the six symbols $\kro{d_a}{p_b}$ are again $-1$. Take $i=3$, so
+that $F=\Q(\sqrt{-15})$ and $p_3=17$. Every prime $p$ with
+$\kro{-3}{p}=\kro{5}{p}=\kro{17}{p}=1$ is of the form $p=x^2+xy+4y^2$, and
+\[
+  \varepsilon_L(p)=\Bigl(\frac{x+6y}{17}\Bigr)
+\]
+is a Legendre symbol, because $\fp=(x+y\omega)$ with $\omega=(1+\sqrt{-15})/2$, and $\omega\equiv6$
+or $12$ modulo the two primes above $17$. For instance $19=1^2+1\cdot2+4\cdot2^2$ has sign
+$\bigl(\frac{13}{17}\bigr)=+1$, and $151=1^2+1\cdot6+4\cdot6^2$ has sign $\bigl(\frac{3}{17}\bigr)=-1$.
+\end{example}
+
+\section{Proofs}
+
+Let $\Gamma=\Gal(L/\Q)$, a group of order $16$, and let $z$ be the generator of $\Gal(L/K)$. For
+$a=1,2,3$ let $s_a\in\Gal(K/\Q)$ be the automorphism with $s_a(\sqrt{d_a})=-\sqrt{d_a}$ that fixes
+$\sqrt{d_b}$ for $b\ne a$; it generates the inertia group of $p_a$ in $K/\Q$. Let $\tau_a\in\Gamma$
+be a generator of the inertia group of some prime of $L$ above $p_a$. The following lemma is
+essentially contained in \cite[Prop.~4 and Table~1]{L}, where $\Gamma$ is identified as the central
+product of $D_4$ and $C_4$; we include the short proof.
+
+\begin{lemma}\label{lem:group}
+\begin{itemize}\itemsep0pt
+\item[\textup{(a)}] Each $\tau_a$ has order $2$ and restricts to $s_a$ on $K$, and
+  $\tau_a\tau_b\tau_a^{-1}\tau_b^{-1}=z$ for $a\ne b$.
+\item[\textup{(b)}] The centralizer $A_i=C_\Gamma(\tau_i)$ is abelian of index $2$ in $\Gamma$
+  (in fact $A_i\cong\Z/2\times\Z/4$), and its fixed field is $F_i=\Q(\sqrt{d_jd_l})$.
+\item[\textup{(c)}] The prime $p_i$ splits in $F_i$. The extension $L/F_i$ is unramified at every finite
+  prime not dividing $p_i$, and the inertia groups in $A_i$ of the two primes of $F_i$ above $p_i$ are
+  $\langle\tau_i\rangle$ and $\langle z\tau_i\rangle$.
+\item[\textup{(d)}] Exactly one of $d_1,d_2,d_3$ is negative, and $F_i$ is real if and only if $d_i<0$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Since $L/k$ is unramified, the inertia groups of $L/\Q$ have the same order as those of $k/\Q$,
+namely $2$ at $p_a$, and they restrict isomorphically to the inertia groups of $K/\Q$; hence
+$\tau_a$ has order $2$ and $\tau_a|_K=s_a$. For $a\ne b$ the product $\tau_a\tau_b$ fixes $\sqrt d$,
+so it lies in $\Gal(L/k)\cong H_8$, and it does not lie in $\Gal(L/K)$ because $s_as_b\ne1$. Every
+element of $H_8$ outside its centre has square equal to the generator of the centre, so
+$(\tau_a\tau_b)^2=z$, which is the claim because $\tau_a$ and $\tau_b$ are involutions.
+
+(b) By (a) and the centrality of $z$, conjugation by $\tau_a$ fixes $\tau_a$ and multiplies
+$\tau_b$ by $z$ for $b\ne a$. The elements $\tau_1,\tau_2,\tau_3$ generate $\Gamma$, because their
+restrictions generate $\Gal(K/\Q)$ and $z=(\tau_1\tau_2)^2$. Put $\iota=\tau_1\tau_2\tau_3$.
+Conjugation by $\tau_a$ multiplies $\iota$ by $z^2=1$, so $\iota$ is central, and
+$\iota^2=\tau_1\iota\,\tau_2\tau_3=(\tau_2\tau_3)^2=z$, so $\iota$ has order $4$. Since
+$\tau_i|_K=s_i$ is not in $\{1,s_1s_2s_3\}$, the subgroup $\langle\tau_i\rangle\times\langle\iota\rangle$
+has order $8$; it is abelian and contained in $C_\Gamma(\tau_i)$, which is not all of $\Gamma$ because
+$\tau_j$ does not commute with $\tau_i$. Hence $A_i=\langle\tau_i,\iota\rangle$. Its image in
+$\Gal(K/\Q)$ is $\{1,s_i,s_js_l,s_1s_2s_3\}$, whose fixed field is $\Q(\sqrt{d_jd_l})$.
+
+(c) Let $\fP$ be a prime of $L$ with inertia group $\langle\tau_i\rangle$. Its decomposition group
+normalizes $\langle\tau_i\rangle$, hence centralizes $\tau_i$, hence lies in $A_i$; so $p_i$ splits
+in $F_i$. The inertia groups of $L/\Q$ above $p_a$ are the conjugates of $\langle\tau_a\rangle$,
+that is, $\langle\tau_a\rangle$ and $\langle z\tau_a\rangle$. For $a\ne i$ they meet $A_i$ trivially,
+so $L/F_i$ is unramified above $p_j$ and $p_l$; for $a=i$ they lie in $A_i$. If $g\in\Gamma\setminus A_i$,
+then $g\fP$ lies above the other prime of $F_i$ above $p_i$, and its inertia group is
+$g\langle\tau_i\rangle g^{-1}=\langle z\tau_i\rangle$.
+
+(d) Let $c\in\Gamma$ be a complex conjugation. It is an involution, and $c|_K$ negates
+$\sqrt{d_a}$ exactly when $d_a<0$. As $d<0$, the number of negative $d_a$ is odd. If all three were
+negative, then $c|_K=s_1s_2s_3=\iota|_K$, so $c\in\{\iota,z\iota\}$, which is impossible because
+these elements have order $4$. Hence exactly one $d_a$ is negative, and $d_jd_l>0$ if and only if
+$d_i<0$.
+\end{proof}
+
+Fix $i$, and write $F=F_i$, $A=A_i$, $\tau=\tau_i$. Let $\fq$ be the prime of $F$ above $p_i$ with
+inertia group $\langle\tau\rangle$ and $\fq'$ the one with inertia group $\langle z\tau\rangle$. For
+a place $v$ of $F$ let $\psi_v\colon F_v^\times\to A$ be the local norm residue symbol of the
+abelian extension $L/F$.
+
+\begin{lemma}\label{lem:local}
+Let $v\in\{\fq,\fq'\}$, so that $F_v=\Q_{p_i}$, and let $t_v$ be the generator of the inertia group
+at $v$ \textup{(}$t_\fq=\tau$, $t_{\fq'}=z\tau$\textup{)}. For every unit $u\in\Z_{p_i}^\times$,
+\[
+  \psi_v(u)=t_v^{\,e},\qquad (-1)^e=\kro{d_i}{b}\ \text{ for any } b\in\Z \text{ with } b\equiv u \pmod{p_i^m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $w$ be a place of $L$ above $v$. By local class field theory \cite[Ch.~V]{N}, $\psi_v$ maps
+$\Z_{p_i}^\times$ onto the inertia group $\langle t_v\rangle$, with kernel the group of units that are
+norms from $L_w$. Since $K\subset L$, the field $L_w$ contains $E=\Q_{p_i}(\sqrt{d_i})$, which is a
+ramified quadratic extension of $\Q_{p_i}$. The units that are norms from $E$ form a subgroup of
+index $2$ in $\Z_{p_i}^\times$, namely the kernel of the Hilbert symbol $u\mapsto(u,d_i)_{p_i}$, and
+this subgroup contains the kernel of $\psi_v|_{\Z_{p_i}^\times}$, which also has index $2$. So the
+two coincide, and $\psi_v(u)=t_v^{\,e}$ with $(-1)^e=(u,d_i)_{p_i}$. Finally
+$(u,d_i)_{p_i}=\kro{d_i}{b}$ for $b\equiv u \pmod{p_i^m}$: for odd $p_i$ both sides equal the
+Legendre symbol $\bigl(\frac{b}{p_i}\bigr)$, and for $p_i=2$ this is the usual description of the
+Hilbert symbols $(u,-1)_2$, $(u,2)_2$, $(u,-2)_2$ as the characters $\kro{-4}{\cdot}$,
+$\kro{8}{\cdot}$, $\kro{-8}{\cdot}$ \cite[Ch.~III]{S}.
+\end{proof}
+
+\begin{lemma}\label{lem:principal}
+Let $\alpha\in\cO$ be prime to $p_i$, and totally positive if $F$ is real. Then the Artin symbol of
+the principal ideal $(\alpha)$ in $A$ is
+\[
+  \bigl((\alpha),L/F\bigr)=\tau^{\,e}(z\tau)^{e'},\qquad
+  (-1)^e=\sym{\alpha}{\fq}_i,\quad (-1)^{e'}=\sym{\alpha}{\fq'}_i .
+\]
+\end{lemma}
+
+\begin{proof}
+By Artin reciprocity \cite[Ch.~VI, \S5]{N}, $\prod_v\psi_v(\alpha)=1$, the product being over all
+places of $F$. If $v$ is finite and does not divide $p_i$, then $v$ is unramified in $L$ by
+Lemma~\ref{lem:group}(c) and $\psi_v(\alpha)=\Frob_v^{\,v(\alpha)}$; the product of these terms is
+$((\alpha),L/F)$. If $v$ is real then $\psi_v(\alpha)=1$ because $\alpha$ is positive at $v$, and
+complex places contribute nothing. Hence $((\alpha),L/F)=\psi_\fq(\alpha)^{-1}\psi_{\fq'}(\alpha)^{-1}$.
+The image of $\alpha$ in $F_\fq=\Q_{p_i}$ is a unit congruent modulo $p_i^m$ to any integer $b$ with
+$b\equiv\alpha \pmod{\fq^m}$, and similarly for $\fq'$, so the claim follows from
+Lemma~\ref{lem:local}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $p$ splits completely in $K$, the prime $\fp$ splits completely in $K/F$, so
+$\Frob_\fp=(\fp,L/F)$ lies in $\Gal(L/K)=\langle z\rangle$ and equals $1$ or $z$ according as
+$\varepsilon_L(p)=+1$ or $-1$. As $h$ is odd and $\Frob_\fp^2=1$, we get
+$\Frob_\fp=\Frob_\fp^h=((\alpha),L/F)$, and $\alpha$ is prime to $p_i$ because its norm is $p^h$.
+By Lemma~\ref{lem:principal},
+\[
+  \Frob_\fp=\tau^{\,e+e'}z^{e'} .
+\]
+Let $\alpha'$ be the conjugate of $\alpha$. Since conjugation interchanges $\fq$ and $\fq'$, we have
+$\sym{\alpha}{\fq'}_i=\sym{\alpha'}{\fq}_i$, and therefore
+\[
+  \sym{\alpha}{\fq}_i\sym{\alpha}{\fq'}_i=\kro{d_i}{\alpha\alpha'}=\kro{d_i}{p^h}=\kro{d_i}{p}^h=1 ,
+\]
+where $\alpha\alpha'=p^h$ because $\alpha$ is totally positive or $F$ is imaginary. So $e+e'$ is
+even, $\Frob_\fp=z^{e'}$, and $\varepsilon_L(p)=(-1)^{e'}=\sym{\alpha}{\fq'}_i=\sym{\alpha}{\fq}_i$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:auto}]
+Under the assumption each symbol in \eqref{eq:H8} is a product of two symbols equal to $-1$. By the
+theorem of R\'edei and Reichardt \cite{RR}, $k$ has an unramified cyclic quartic extension only if
+$\kro{d_a}{p_b}=\kro{d_a}{p_c}=1$ for some $\{a,b,c\}=\{1,2,3\}$; so there is none, and $\Cl_2(k)$,
+which has rank $2$, is of type $(2,2)$. Then $K$ is the Hilbert $2$-class field $k^1$ of $k$, and
+$L\subset k^2$ because $L/K$ is abelian and unramified. The group $\Gal(k^2/k)$ has abelianization of
+type $(2,2)$, so, as is well known, it is abelian, dihedral, semidihedral or generalized quaternion;
+among these only $H_8$ itself has $H_8$ as a quotient, so $L=k^2$.
+
+Now fix $i$. The discriminant of $F=F_i$ is $d_jd_l$, so the $2$-part of the narrow class group
+$\Cl^+(F)$ is cyclic, and by \cite{RR} its order is divisible by $4$ only if
+$\kro{d_j}{p_l}=\kro{d_l}{p_j}=1$. Hence this $2$-part has order $2$, and $h=h^+(F)/2$ is odd. The
+quadratic subextension of the narrow Hilbert class field of $F$ is $F(\sqrt{d_j})\subset K$. If $p$
+splits completely in $K$ and $\fp$ is a prime of $F$ above $p$, then $\fp$ splits in $F(\sqrt{d_j})$,
+so its class lies in the subgroup of index $2$ of $\Cl^+(F)$, which has order $h$. Thus $\fp^h$ is
+principal with a totally positive generator.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:120}]
+Here $d=-120=(-3)\cdot5\cdot8$ and $k=\Q(\sqrt{-30})$. The six symbols $\kro{d_a}{p_b}$ are all
+$-1$, so Proposition~\ref{prop:auto} applies. The class number of $k$ is $4$, so $K$ is the Hilbert
+class field of $k$, and the primes that split completely in $K$ are the primes $p=x^2+30y^2$. One
+has $L=K(\sqrt u)$ with $u=-(1+\sqrt2)(\sqrt2+\sqrt5)$ (see Section~\ref{sec:checks}), so
+$\varepsilon_L(p)=+1$ if and only if \textup{(iv)} holds. The fields $F_3=\Q(\sqrt{-15})$,
+$F_2=\Q(\sqrt{-6})$ and $F_1=\Q(\sqrt{10})$ have narrow class number $2$, so $h=1$ in each case, and
+$\fp$ has a generator $S+T\sqrt{-15}$, $A+B\sqrt{-6}$, or $U+V\sqrt{10}$ with $U>0$, respectively
+(for $F_3$ the generator lies in $\Z[\sqrt{-15}]$ because $p$ is odd). Finally
+$\sqrt{-15}\equiv\pm1 \pmod{\fq^3}$ for $\fq\mid2$, $\sqrt{-6}\equiv\pm2 \pmod{\fq}$ for $\fq\mid5$,
+and $\sqrt{10}\equiv\pm1 \pmod{\fq}$ for $\fq\mid3$, so the three symbols of
+Proposition~\ref{prop:auto} are $\kro{8}{S\pm T}$, $\kro{5}{A\pm2B}$ and $\kro{-3}{U\pm V}$, and they
+equal $+1$ exactly under \textup{(i)}, \textup{(ii)} and \textup{(iii)}.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[Relation to Cohn's compositum genus]
+Cohn \cite{C} considers a quaternion field of degree $8$ over $\Q$ with quadratic subfields
+$\Q(\sqrt2)$, $\Q(\sqrt q)$, $\Q(\sqrt{2q})$, where $q\equiv1$ or $3 \pmod 8$ is prime, and shows
+that the splitting of $p$ from the biquadratic subfield to the quaternion field is decided by
+residue symbols of $x$ and $y$ in a representation $p^z=|x^2-Dy^2|$ in each of the three subfields;
+he calls the resulting equivalences a compositum genus. For $\Q(\sqrt{(2+\sqrt2)(3+\sqrt6)})$ his
+relations read: $p=|x_1^2-72y_1^2|$ with $x_1\equiv\pm1 \pmod 8$, if and only if
+$p=|x_2^2-48y_2^2|$ with $x_2\equiv\pm(1+6y_2) \pmod{12}$, if and only if $p=|x_3^2-24y_3^2|$ with
+$x_3\equiv\pm1,\pm5 \pmod{24}$. The field $L$ of this note is not of that kind: it has degree $16$
+over $\Q$, and its only subfield of degree $8$ that is normal over $\Q$ is $K$, because $\langle z\rangle$ is the only
+normal subgroup of order $2$ of $\Gamma$. The three fields $F_i$ over which $L$ is abelian
+take over the role of Cohn's three quadratic subfields.
+\end{remark}
+
+\begin{remark}[Real $F$ and generators of negative norm]
+Let $d_i<0$, so that $F$ is real. By the proof of Lemma~\ref{lem:group}(d), the complex conjugations
+at the two real places of $F$ are $\tau$ and $z\tau$. The proof of Lemma~\ref{lem:principal} then
+gives, for every $\alpha$ prime to $p_i$,
+$((\alpha),L/F)=\tau^{\,e+s}(z\tau)^{e'+s'}$, where $s=1$ if $\alpha$ is negative at the real place
+with conjugation $\tau$ and $s=0$ otherwise, and likewise for $s'$. So each prime of $F$ above $p_i$
+is paired with a real place, and for a generator $\alpha$ of $\fp^h$ of either norm sign,
+$\varepsilon_L(p)$ is the symbol of $\alpha$ at $\fq'$ times the sign of $\alpha$ at the real place
+paired with $\fq'$. For totally positive $\alpha$ the pairing plays no role.
+\end{remark}
+
+\begin{remark}[Larger quaternion groups]
+Let $\Cl_2(k)\cong(2,2)$ and suppose that $\Gal(k^2/k)$ is a generalized quaternion group of order
+$2^n\ge16$. Choose $i$ so that $\Gal(k^2/k(\sqrt{d_i}))$ is cyclic, and let $F=F_i$. Numerically, for
+a prime $p$ that splits completely in $K$, the Frobenius of $p$ in the cyclic group $\Gal(k^2/K)$
+has order at most $2$ exactly when an odd power of $\fp$ is principal, and it is then trivial exactly
+when the symbol of Theorem~\ref{thm:main}, with the sign convention of the previous remark, is $+1$.
+This was observed for all $653$ such fields with $|d|<40000$; it is not proved here.
+\end{remark}
+
+\section{Checks}\label{sec:checks}
+
+All computations were done with PARI/GP; the scripts are in the repository \cite{R}.
+\begin{itemize}\itemsep0pt
+\item \emph{Theorem~\ref{thm:main} and Proposition~\ref{prop:auto}.} There are $362$ imaginary
+  quadratic fields with $|d|<40000$, $\Cl_2(k)\cong(2,2)$ and $\Gal(k^2/k)\cong H_8$. For each of
+  them the hypothesis of Proposition~\ref{prop:auto} holds, and for the first $100$ primes that split
+  completely in $K$ ($36200$ primes in all) the symbol was computed for $i=1,2,3$ at both primes above
+  $p_i$ and compared with $\varepsilon_L(p)$, which was determined independently from the class of a
+  prime above $p$ in the unramified quadratic extension $k(\sqrt{d_1})$ of $k$. There was no exception
+  among the $108600$ triples $(k,p,i)$.
+\item \emph{Corollary~\ref{cor:120}.} For $d=-120$ the field $K(\sqrt u)$ was verified to be
+  unramified over $k$ with group $H_8$, and the equivalence of \textup{(i)}--\textup{(iv)} was checked
+  for all $9735$ primes $p=x^2+30y^2$ below $10^6$.
+\item \emph{Example~\ref{ex:255}.} Checked for the first $2000$ primes that split completely in $K$,
+  with $\varepsilon_L(p)$ determined as in the first item.
+\item \emph{Formal proof.} The equivalence of \textup{(i)} and \textup{(iv)} in
+  Corollary~\ref{cor:120} has been formalized in Lean~4 with Mathlib, by an elementary argument
+  based on quadratic reciprocity that does not use class field theory \cite{R}. Theorem~\ref{thm:main}
+  itself has not been formalized.
+\end{itemize}
+
+\section{Status of this note, and how it was made}\label{sec:status}
+
+The author is not a mathematician. The statements in this note were found, the proofs were written,
+and the computations were run by AI systems, in sessions directed by the author. Claude (Anthropic)
+found the rules of Corollary~\ref{cor:120} numerically, found and wrote the proofs given here, wrote
+the Lean formalization, and wrote this text. GPT-6.3 Astra (OpenAI) checked statements and
+computations independently, and reviewed the argument of Section~2 step by step without finding an
+error. A review by an AI system is not a substitute for one by a mathematician: as of this version,
+no human mathematician has checked the proof of Theorem~\ref{thm:main}.
+
+We have not found Theorem~\ref{thm:main} in the literature. Cohn \cite{C} treats quaternion fields
+over $\Q$; Lemmermeyer \cite{L} constructs $L$, determines $\Gal(L/\Q)$ and the behaviour of the
+ramified primes, and does not discuss the decomposition of the other primes in $L$; the group
+$\Gal(k^2/k)$ for $\Cl_2(k)\cong(2,2)$ goes back to Kisilevsky \cite{K}. Our search was not
+exhaustive, the statement is close to these papers, and it may well be known to specialists. No claim
+of novelty is made. Corrections and references are welcome through the repository \cite{R}.
+
+\begin{thebibliography}{9}\itemsep2pt
+\bibitem{C} H.~Cohn, Quaternionic compositum genus, \emph{J. Number Theory} \textbf{11} (1979), 399--411.
+\bibitem{K} H.~Kisilevsky, Number fields with class number congruent to $4$ mod $8$ and Hilbert's Theorem~94,
+  \emph{J. Number Theory} \textbf{8} (1976), 271--279.
+\bibitem{L} F.~Lemmermeyer, Unramified quaternion extensions of quadratic number fields,
+  \emph{J. Th\'eor. Nombres Bordeaux} \textbf{9} (1997), 51--68; arXiv:1310.6606.
+\bibitem{N} J.~Neukirch, \emph{Algebraic Number Theory}, Springer, 1999.
+\bibitem{RR} L.~R\'edei and H.~Reichardt, Die Anzahl der durch vier teilbaren Invarianten der Klassengruppe
+  eines beliebigen quadratischen Zahlk\"orpers, \emph{J. Reine Angew. Math.} \textbf{170} (1934), 69--74.
+\bibitem{S} J.-P.~Serre, \emph{A Course in Arithmetic}, Springer, 1973.
+\bibitem{R} C.~Muessle, \emph{quaternion-sign}: Lean~4 proofs and PARI/GP scripts,
+  \url{https://github.com/crispinmuessle/quaternion-sign}.
+\end{thebibliography}
+
+\end{document}
