@@ -135,6 +135,16 @@ by the author.
   types.
 - Computations were done with PARI/GP.
 
+## License and credit
+
+Apache License 2.0; see [LICENSE](LICENSE). You may use, change and share this freely. If you
+redistribute it, or anything built from it, the license requires you to keep the attribution in
+[NOTICE](NOTICE), which names the author, Crispin Muessle.
+
+If you use the results, please cite: Crispin Muessle, *The quaternion sign of a prime
+p = x² + 30y²* (2026), <https://github.com/crispinmuessle/quaternion-sign>. GitHub's "Cite this
+repository" button gives the same reference in BibTeX.
+
 ## References
 
 - H. Kisilevsky, Number fields with class number congruent to 4 mod 8 and Hilbert's theorem 94,

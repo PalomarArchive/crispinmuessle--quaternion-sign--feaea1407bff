@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The quaternion sign of a prime p = x² + 30y²"
+type: software
+authors:
+  - family-names: Muessle
+    given-names: Crispin
+date-released: 2026-12-15
+url: "https://github.com/crispinmuessle/quaternion-sign"
+repository-code: "https://github.com/crispinmuessle/quaternion-sign"
+license: Apache-2.0
+abstract: >-
+  Lean 4 / Mathlib proofs about the unramified quaternion extension of Q(sqrt(-30)), including
+  a rule that reads its Frobenius sign off the representation p = S² + 15T², with the scripts
+  for the numerical checks. Found and formalized with AI assistance, as described in the README.

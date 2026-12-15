@@ -1,0 +1,12 @@
+quaternion-sign
+Copyright 2026 Crispin Muessle
+
+Licensed under the Apache License, Version 2.0 (see the file LICENSE).
+
+Attribution. If you redistribute this work, or anything derived from it, the license requires you
+to keep this notice, which credits the author by name:
+
+    Crispin Muessle, "The quaternion sign of a prime p = x² + 30y²",
+    https://github.com/crispinmuessle/quaternion-sign
+
+The Lean proofs and the scripts were written with AI assistance, as described in README.md.
