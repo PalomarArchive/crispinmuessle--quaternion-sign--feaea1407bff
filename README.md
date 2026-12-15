@@ -89,7 +89,8 @@ The scripts for the numerical statements are in [`checks/`](checks/).
 
 ## The theorem behind the rule
 
-[`note/compositum_genus.pdf`](note/compositum_genus.pdf) states and proves the general fact.
+The note by Crispin Muessle, [`note/compositum_genus.pdf`](note/compositum_genus.pdf), states and
+proves the general fact.
 
 Let d = d₁d₂d₃ < 0 be a product of three prime discriminants, let k = ℚ(√d), and suppose that k
 has an unramified quaternion extension L that is normal over ℚ (Lemmermeyer's theorem says exactly
@@ -218,3 +219,7 @@ the same reference in BibTeX.
   quadratic forms, Manuscripta Math. 33 (1980), 339–356.
 - F. Halter-Koch, P. Kaplan and K. S. Williams, An Artin character and representations of primes
   by binary quadratic forms II, Manuscripta Math. 37 (1982), 357–381.
+
+---
+
+© 2026 Crispin Muessle. Licensed under the Apache License 2.0.

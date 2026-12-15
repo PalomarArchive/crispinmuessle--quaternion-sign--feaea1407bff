@@ -54,8 +54,7 @@ sources:
     relationship: "background"
     note: >-
       Explicit construction of the quaternion extension; four_mul_u_mul_mu links u to the
-      generator in Table 2. The author knows of this project but has not reviewed or endorsed
-      the results.
+      generator in Table 2. The author of the paper has not reviewed or endorsed the results.
     author_endorsement: "other"
   - title: "Quaternionic compositum genus"
     authors: ["H. Cohn"]
@@ -109,11 +108,12 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Claude (Anthropic)"]
+      models: ["claude-fable-5-2", "claude-opus-5-5"]
       framework: "Claude apps (chat with tool use)"
       tool_setup: >-
-        Found the rule and its general form, wrote the Lean proofs and the note, ran numerical
-        checks with PARI/GP, and packaged this repository for Palomar.
+        Claude Fable 5.2 and Claude Opus 5.5 (Anthropic), over several sessions. Found the rule
+        and its general form, wrote the Lean proofs and the note, and ran numerical checks with
+        PARI/GP. The packaging of this repository for Palomar was done with Claude Opus 5.5.
       prompting_notes: >-
         Crispin Muessle conceived and directed the project: he proposed that two AI systems
         work on a number-theory problem together, chose the direction, asked for a
