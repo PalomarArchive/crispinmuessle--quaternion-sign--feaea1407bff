@@ -4,7 +4,7 @@ Machine-checked proofs (Lean 4 with Mathlib) about one concrete piece of class f
 unramified quaternion extension of ℚ(√−30), and a rule that reads its "sign" off a second way of
 writing the prime.
 
-**Author:** Crispin Muessle. Found and formalized with AI assistance; see
+**By Crispin Muessle.** Found and formalized with AI assistance; see
 [How this was made](#how-this-was-made). Nothing here is claimed to be new; see
 [Is this new?](#is-this-new)
 
@@ -109,7 +109,7 @@ Kronecker character of dᵢ; and the product formula then gives the Frobenius of
 
 Status: checked numerically on all 362 fields of this kind with |d| < 40,000 (36,200 primes,
 108,600 tests, no exception; [`checks/theorem_Q8.py`](checks/theorem_Q8.py)), reviewed step by
-step by a second AI system, **not yet read by a mathematician**, not formalized.
+step by a second AI system, **not yet checked by a specialist**, not formalized.
 
 ## Beyond Q8 (tested, not proved)
 
@@ -173,7 +173,7 @@ know it, and no claim of novelty is made. If you know a reference, please open a
 ## How this was made
 
 The mathematics in this repository was found and formalized with AI systems, in sessions directed
-by the author.
+by Crispin Muessle.
 
 - Claude (Anthropic) found the rule in result 5 and the general statement, wrote the Lean proofs,
   found and wrote the proof in the note, wrote the note, and ran the numerical checks.
@@ -181,16 +181,16 @@ by the author.
   the first case of the rule beyond Q8 (d = −195), found the correction for the dihedral types,
   and reviewed the proof in the note step by step without finding an error.
 - Computations were done with PARI/GP.
-- No human mathematician has checked the note yet. The author is not a mathematician.
+- The proof in the note has not yet been checked by a specialist in algebraic number theory.
 
 ## License and credit
 
 Apache License 2.0; see [LICENSE](LICENSE). You may use, change and share this freely. If you
 redistribute it, or anything built from it, the license requires you to keep the attribution in
-[NOTICE](NOTICE), which names the author, Crispin Muessle.
+[NOTICE](NOTICE), which names Crispin Muessle.
 
 If you use the results, please cite the note: Crispin Muessle, *A compositum genus for unramified
-quaternion extensions of imaginary quadratic fields*, version 1 (2026),
+quaternion extensions of imaginary quadratic fields*, version 1.1 (2026),
 <https://github.com/crispinmuessle/quaternion-sign>. GitHub's "Cite this repository" button gives
 the same reference in BibTeX.
 
