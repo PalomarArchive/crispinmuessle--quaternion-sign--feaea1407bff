@@ -10,7 +10,8 @@
     "QuaternionSign.exists_prime_ideal_above",
     "QuaternionSign.four_mul_u_mul_mu",
     "QuaternionSign.sign_eq_of_fifteen",
-    "QuaternionSign.sign_eq_of_two_forms"
+    "QuaternionSign.sign_eq_of_two_forms",
+    "QuaternionSign.root_sq"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

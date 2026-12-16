@@ -5,9 +5,11 @@ public import Mathlib
 /-!
 # The quaternion sign of a prime p = x² + 30y² — statements
 
-This file states the results that are proved in `Solution.lean`.  It contains only definitions
-of explicit rings and the statements of the theorems; every proof here is `sorry`, and
-Comparator checks that `Solution.lean` proves exactly these statements.
+This file states the results that are proved in `Solution.lean`.  It contains the definitions
+of the explicit rings and the statements of the theorems.  The nine results listed below are
+stated with `sorry`; the short helper `root_sq`, which the definition of `conj` uses, keeps its
+proof.  Comparator checks that `Solution.lean` proves exactly these statements, `root_sq`
+included.
 
 ## Background
 
